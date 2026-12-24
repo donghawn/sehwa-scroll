@@ -1,0 +1,12 @@
+.git
+.DS_Store
+.env*
+gallery/
+README*
+animals.js
+card.js
+prints.js
+preview.jpg
+unfolded.jpg
+art/clouds-4.png
+art/cranes-3.png

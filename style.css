@@ -1,0 +1,64 @@
+@font-face{
+ font-family:Pretendard;
+ src:url("fonts/PretendardVariable.woff2") format("woff2");
+ font-weight:100 900;
+ font-display:swap;
+ unicode-range:U+0020-0021,U+002C,U+002E,U+0030-0039,U+003F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FFA0-FFDC;
+}
+*{box-sizing:border-box}
+:root{--black:#211b16;--red:#a12918;--cream:#fff0cf}
+body{height:1050vh;margin:0;background:#f6e5c5;color:var(--black);font-family:Pretendard,"AppleMyungjo","Songti SC","Batang",serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button{transition:opacity .25s}button:hover{opacity:.65}button:disabled{opacity:.3;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #ba692c;outline-offset:4px}
+#view,#sky,#night,#paper,#land,#ink,#verse{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#view{isolation:isolate;user-select:none}
+#sky{background:radial-gradient(ellipse at 49% 37%,#fff6df 12%,#f6e6c9 55%,#ddbb86)}
+#night{background:radial-gradient(ellipse at 50% 60%,#c07a4b,#594444 41%,#172739 85%);opacity:0}
+#paper{background:url(art/paper.webp) center/cover;opacity:.2;mix-blend-mode:multiply}
+#sun{position:absolute;border-radius:50%;background:radial-gradient(circle at 51% 20%,#e96737,#ba2d16);width:min(22vw,35vh);aspect-ratio:1;top:0;left:0;opacity:.96}
+#land{mix-blend-mode:multiply}
+.piece{position:absolute;top:0;left:0;will-change:transform}
+.piece img{width:100%;display:block}
+.mount{mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+#hero{position:absolute;top:41%;left:50%;text-align:center;pointer-events:auto;width:max-content;transform:translate(-50%,-50%)}
+h1{font:400 min(8.7vw,15vh)/1 Georgia,"Times New Roman",serif;letter-spacing:.025em;padding-left:.025em;margin:0}
+#hero p{font-size:clamp(15px,1.28vw,23px);line-height:1.55;letter-spacing:-.02em;margin:1em auto 0;word-break:keep-all}
+.poem{position:absolute;top:16%;left:0;text-align:center;width:max-content;line-height:1.4;font-size:min(2.25vw,4.5vh,52px);font-weight:500;letter-spacing:-.025em}
+
+
+
+
+
+
+
+
+@media(max-aspect-ratio: 4/5){
+h1{font-size:15vw}#hero p{font-size:clamp(13px,3.6vw,18px)}
+.poem{font-size:22px}
+#sun{width:38vw}
+
+}
+@media(max-height:530px){#hero p{margin:.6em auto}.poem{top:16%}}
+#hero{top:38%}
+#hero p,.poem{text-shadow:0 0 8px #faeacd}
+
+@media(max-aspect-ratio:4/5){#hero{top:36%}}
+.poem{text-shadow:none}
+
+
+
+.poem .description{
+ margin:1em auto 0;
+ font:400 clamp(15px,1.2vw,21px)/1.55 Pretendard,sans-serif;
+ letter-spacing:-.02em;
+ white-space:pre-line;
+ color:#493829;
+}
+@media(max-aspect-ratio:4/5){.poem .description{font-size:14px}}
+
+.poem[data-scene="3"] .description{color:inherit}
+@media(max-aspect-ratio:4/5){
+ .poem{top:14%;font-size:min(5.05vw,24px)}
+ .poem .description{font-size:clamp(13px,3.65vw,16px)}
+}
